@@ -1,0 +1,5 @@
+road,solved,reused,steps,token_proxy,wrong
+first_pass,48,0,,,46
+no_memory_baseline,48,0,142,1820,46
+shared_memory_repeat,48,48,96,364,0
+third_agent_shared,48,48,,,0

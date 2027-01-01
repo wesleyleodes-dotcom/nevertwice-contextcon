@@ -1,0 +1,49 @@
+{
+  "audit": {
+    "correct": 192,
+    "questions": 192,
+    "under_2_min": true
+  },
+  "baseline": {
+    "solved": 48,
+    "steps": 142,
+    "token_proxy": 1820,
+    "wrong": 46
+  },
+  "failures": 48,
+  "first_solved": 48,
+  "first_wrong": 46,
+  "reality_verifier": {
+    "REFUSED": 0,
+    "UNVERIFIED": 0,
+    "VERIFIED": 48
+  },
+  "records_sealed": 48,
+  "refusals": {
+    "of": 4,
+    "records_kept": 48,
+    "refused": 4,
+    "roads": [
+      "tamper_refused",
+      "replay_refused",
+      "stale_refused",
+      "downgrade_refused"
+    ]
+  },
+  "saved_steps": 46,
+  "saved_token_proxy": 1456,
+  "shared": {
+    "reused": 48,
+    "solved": 48,
+    "steps": 96,
+    "token_proxy": 364,
+    "wrong": 0
+  },
+  "third_agent": {
+    "reused": 48,
+    "solved": 48,
+    "wrong": 0
+  },
+  "token_proxy_note": "whitespace-token proxy, same both roads, not a model bill",
+  "unique_seals": 48
+}

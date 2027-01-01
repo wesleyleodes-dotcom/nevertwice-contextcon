@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "solved": 48,
+    "steps": 142,
+    "token_proxy": 1820,
+    "wrong": 46
+  },
+  "failures": 48,
+  "first_solved": 48,
+  "first_wrong": 46,
+  "live_writes_per_run": 48,
+  "local_rebuild_check": "2027-01-01 local rerun matched counts exactly; not a new live run",
+  "meko_tools": 49,
+  "recorded": "2026-12-31 live Meko, two runs, identical counts",
+  "runs": [
+    {
+      "conversation_id": "14d03359948343869ba652979e88415e",
+      "seconds": 125.74
+    },
+    {
+      "conversation_id": "e4c9e6317e6141b184680ab0a0df75e1",
+      "seconds": 133.43
+    }
+  ],
+  "saved_percent": 80.0,
+  "saved_steps": 46,
+  "saved_token_proxy": 1456,
+  "search_hits_per_run": 96,
+  "searches_per_run": 96,
+  "shared_live_meko": {
+    "reused": 48,
+    "solved": 48,
+    "steps": 96,
+    "token_proxy": 364,
+    "wrong": 0
+  },
+  "third_agent": {
+    "reused": 48,
+    "solved": 48,
+    "wrong": 0
+  },
+  "token_proxy_note": "whitespace-token proxy, same both roads, not a model bill, not live LLM token usage",
+  "winning_guaranteed": false,
+  "world_unique_proved": 0
+}

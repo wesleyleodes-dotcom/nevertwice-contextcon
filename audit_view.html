@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NeverTwice Audit View</title><style>
+body{font-family:Georgia,serif;background:#10131f;color:#f2ead8;margin:0;padding:32px}
+h1{font-size:34px;margin:0 0 6px;color:#f5c86b}
+.sub{color:#c9c2ae;margin:0 0 22px}
+.counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.count{background:#1b2036;border:1px solid #3a4166;border-radius:10px;padding:10px 14px}
+.count b{color:#7fe3c0;font-size:20px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #3a4166;padding:8px;vertical-align:top;text-align:left}
+th{background:#232947;color:#f5c86b}
+code{font-family:ui-monospace,monospace;color:#a8e6ff;white-space:pre-wrap}
+.verified{color:#7fe3c0;font-weight:bold}
+.refusals{margin-top:26px;background:#1b2036;border:1px solid #3a4166;border-radius:10px;padding:16px}
+.note{color:#c9c2ae;font-size:13px;margin-top:18px}
+</style></head>
+<body>
+<h1>NeverTwice Audit View</h1>
+<p class="sub">Never solve the same failure twice — and prove why.
+Presenter: Leodes Wesley. Static page, no account, no external links.</p>
+<div class="counts">
+<div class="count">Failures <b>48</b></div>
+<div class="count">First solved <b>48 of 48</b></div>
+<div class="count">Reused <b>48 of 48</b></div>
+<div class="count">Token proxy <b>1820 to 364</b></div>
+<div class="count">Saved <b>1456</b></div>
+<div class="count">Wrong <b>46 to 0</b></div>
+<div class="count">Third agent <b>48 of 48</b></div>
+</div>
+<table><thead><tr><th>Failure</th><th>Why it failed</th><th>Fix reused</th>
+<th>Evidence</th><th>Rollback</th><th>Verifier</th></tr></thead>
+<tbody><tr><td><code>abs_keeps_negative</code></td><td>absolute value negated every number</td><td><code>def f(x):
+ return abs(x)</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>add_returns_difference</code></td><td>add used minus instead of plus</td><td><code>def f(a,b):
+ return a+b</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>average_returns_sum</code></td><td>average returned total not mean</td><td><code>def f(xs):
+ return sum(xs) / len(xs) if xs else 0</code></td><td>tests 2 of 2 passed, wrong fixes tried 0</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>clamp_bounds</code></td><td>clamp only checked low bound</td><td><code>def f(x,lo,hi):
+ return max(lo,min(hi,x))</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>clamp_percent</code></td><td>percent clamp only checked high bound</td><td><code>def f(x):
+ return max(0, min(100, x))</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>count_positive_counts_all</code></td><td>positive count counted every number</td><td><code>def f(xs):
+ return sum(1 for x in xs if x&gt;0)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>csv_quote_commas</code></td><td>csv field with comma not quoted</td><td><code>def f(s):
+ return &#x27;&quot;&#x27;+s.replace(&#x27;&quot;&#x27;,&#x27;&quot;&quot;&#x27;)+&#x27;&quot;&#x27; if any(c in s for c in &#x27;,&quot;\n&#x27;) else s</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>cube_squares</code></td><td>cube squared instead of cubing</td><td><code>def f(x):
+ return x * x * x</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>days_between_dates</code></td><td>date difference used day numbers only</td><td><code>def f(a,b):
+ import datetime
+ return (datetime.date.fromisoformat(b)-datetime.date.fromisoformat(a)).days</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>dedupe_preserve_order</code></td><td>dedupe sorted and lost first-seen order</td><td><code>def f(xs):
+ seen=set(); out=[]
+ for x in xs:
+  if x not in seen: seen.add(x); out.append(x)
+ return out</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>dict_get_default</code></td><td>lookup raised instead of default</td><td><code>def f(d,k):
+ return d.get(k, 0)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>discount_adds</code></td><td>discount added percent instead of subtracting</td><td><code>def f(p,pct):
+ return p*(1-pct/100)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>double_adds_two</code></td><td>double added two instead of multiplying by two</td><td><code>def f(x):
+ return x*2</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>factorial_adds</code></td><td>factorial added numbers instead of multiplying</td><td><code>def f(n):
+ import math
+ return math.factorial(n)</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>first_returns_last</code></td><td>first item read last index</td><td><code>def f(xs):
+ return xs[0]</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>flatten_one_level</code></td><td>flatten returned nested lists unchanged</td><td><code>def f(xs):
+ return [y for x in xs for y in x]</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>gcd_returns_product</code></td><td>greatest divisor returned product</td><td><code>def f(a,b):
+ import math
+ return math.gcd(a,b)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>group_sum_by_key</code></td><td>group total overwrote instead of adding</td><td><code>def f(rows):
+ out={}
+ for k,v in rows: out[k]=out.get(k,0)+v
+ return out</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>half_doubles</code></td><td>half doubled instead of dividing by two</td><td><code>def f(x):
+ return x / 2</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>initials_full_words</code></td><td>initials returned full words</td><td><code>def f(s):
+ return &#x27;&#x27;.join(w[0] for w in s.split())</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>is_even_inverted</code></td><td>even check tested remainder one</td><td><code>def f(x):
+ return x%2==0</code></td><td>tests 3 of 3 passed, wrong fixes tried 0</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>is_odd_inverted</code></td><td>odd check tested remainder zero</td><td><code>def f(x):
+ return x%2==1</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>join_drops_spaces</code></td><td>join dropped spaces between words</td><td><code>def f(ws):
+ return &#x27; &#x27;.join(ws)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>last_returns_first</code></td><td>last item read first index</td><td><code>def f(xs):
+ return xs[-1]</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>leap_year_simple</code></td><td>leap year ignored century rule</td><td><code>def f(y):
+ return y%4==0 and (y%100!=0 or y%400==0)</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>max_returns_min</code></td><td>largest returned smaller number</td><td><code>def f(a,b):
+ return max(a,b)</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>median_even</code></td><td>median picked upper middle for even count</td><td><code>def f(xs):
+ s=sorted(xs); n=len(s)
+ return s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>merge_intervals</code></td><td>intervals returned unmerged overlaps</td><td><code>def f(xs):
+ out=[]
+ for a,b in sorted(xs):
+  if out and a&lt;=out[-1][1]: out[-1]=(out[-1][0],max(out[-1][1],b))
+  else: out.append((a,b))
+ return out</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>min_returns_max</code></td><td>smallest returned larger number</td><td><code>def f(a,b):
+ return min(a, b)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>money_cents_round_half_up</code></td><td>money rounded down instead of half up to cents</td><td><code>def f(x):
+ import decimal
+ return float(decimal.Decimal(str(x)).quantize(decimal.Decimal(&#x27;0.01&#x27;),rounding=decimal.ROUND_HALF_UP))</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>page_slice_one_based</code></td><td>pagination treated page as zero based</td><td><code>def f(xs,page,size):
+ s=(page-1)*size; return xs[s:s+size]</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>percent_fraction</code></td><td>percent returned fraction not percent</td><td><code>def f(a,b):
+ return a / b * 100</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>permission_owner_or_admin</code></td><td>permission allowed any signed in user</td><td><code>def f(user,owner,admins):
+ return user is not None and (user==owner or user in admins)</code></td><td>tests 4 of 4 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>range_sum_exclusive</code></td><td>range sum stopped before end</td><td><code>def f(n):
+ return sum(range(n + 1))</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>repeat_once</code></td><td>repeat returned text once</td><td><code>def f(s,n):
+ return s * n</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>retry_backoff_cap</code></td><td>backoff doubled past cap</td><td><code>def f(n):
+ return min(30,2**n)</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>reverse_returns_same</code></td><td>reverse returned text unchanged</td><td><code>def f(s):
+ return s[::-1]</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>slug_clean</code></td><td>slug kept spaces and punctuation</td><td><code>def f(s):
+ import re
+ return re.sub(&#x27;-+&#x27;,&#x27;-&#x27;,re.sub(&#x27;[^a-z0-9]+&#x27;,&#x27;-&#x27;,s.lower())).strip(&#x27;-&#x27;)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>square_doubles</code></td><td>square doubled instead of multiplying by itself</td><td><code>def f(x):
+ return x*x</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>starts_with_ends</code></td><td>prefix check tested suffix</td><td><code>def f(s,p):
+ return s.startswith(p)</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>strip_keeps_spaces</code></td><td>trim returned text unchanged</td><td><code>def f(s):
+ return s.strip()</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>sum_returns_count</code></td><td>sum returned count instead of total</td><td><code>def f(xs):
+ return sum(xs)</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>temp_c_to_f</code></td><td>celsius conversion omitted offset</td><td><code>def f(c):
+ return c*9/5 + 32</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>title_lowercases</code></td><td>title case lowered every word</td><td><code>def f(s):
+ return s.title()</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>unique_sorted</code></td><td>unique sorted instead of preserving order</td><td><code>def f(xs):
+ return list(dict.fromkeys(xs))</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>upper_lowercases</code></td><td>shout lowered text instead of raising it</td><td><code>def f(s):
+ return s.upper()</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>vowels_counts_all</code></td><td>vowel count counted every letter</td><td><code>def f(s):
+ return sum(1 for c in s if c in &#x27;aeiou&#x27;)</code></td><td>tests 3 of 3 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr><tr><td><code>word_count_chars</code></td><td>word count counted characters</td><td><code>def f(s):
+ return len(s.split())</code></td><td>tests 2 of 2 passed, wrong fixes tried 1</td><td>restore prior code, keep refusal log, re-diagnose</td><td class="verified">VERIFIED</td></tr></tbody></table>
+<div class="refusals"><h2>Refusals recorded: 4</h2>
+<ul><li>refused tamper_refused — <code>add_returns_difference</code></li><li>refused replay_refused — <code>add_returns_difference</code></li><li>refused stale_refused — <code>add_returns_difference</code></li><li>refused downgrade_refused — <code>add_returns_difference</code></li></ul></div>
+<p class="note">Token counts are a whitespace-token proxy, counted the same
+on both roads. The proxy is not a model bill and not live LLM token usage.
+World-unique proved 0. Winning not guaranteed.</p>
+</body></html>
