@@ -89,7 +89,7 @@ proved 0. Winning not guaranteed. See `docs/limitations.md`,
 `docs/benchmark-methodology.md`, and `docs/auditability.md`.
 
 Approved by Leodes Wesley on 2027-01-01 for contest placement.
-Final 48-case demo video: 2 minutes 38 seconds, under the five-minute limit.
+Final 48-case demo video: 3 minutes 10 seconds, NeverTwice_Demo_Final_20270101.mp4, under the five-minute limit.
 
 Evidence definitions: see `EVIDENCE_PACKET.md` (18 tests listed, 48 cases two live Meko rounds, token proxy, wrong counting, 192 audit criteria, live/scan/world-unique definitions, secrets out 0).
 
