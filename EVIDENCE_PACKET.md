@@ -4,7 +4,7 @@ Presenter: Leodes Wesley
 
 This packet answers, in one place, what each number means, how it was
 counted, and what it does not claim. World-unique proved 0. Winning
-not guaranteed. Nothing posted or entered from this copy.
+not guaranteed. Published ContextCon submission Jan 1, 2027. This packet matches the published entry.
 
 ## The 18 tests, listed
 
@@ -141,4 +141,4 @@ code 0 both; 48-case local job matched baseline 1820 / 142 steps /
 46 wrong and shared 364 / 96 steps / 0 wrong, reused 48 of 48,
 refusals 4 of 4, audit 192 of 192, verifier VERIFIED 48.
 Secrets/private-name text scan (this copy): 0 hits. Audit view
-external links 0, script tags 0. Nothing posted or entered.
+external links 0, script tags 0. Published ContextCon submission Jan 1, 2027. This packet matches the published entry.
