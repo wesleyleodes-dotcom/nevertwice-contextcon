@@ -1,4 +1,4 @@
-# NeverTwice — ContextCon entry draft, exact material, held, not entered
+# NeverTwice — ContextCon entry draft, exact material. Submitted and published Jan 1, 2027.
 
 Presenter: **Leodes Wesley**
 
